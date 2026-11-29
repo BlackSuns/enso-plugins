@@ -1151,10 +1151,10 @@ test('cancelPair：关闭配对卡片即作废配对码，再 /bind 被拒', asy
   assert.equal((await t.handlers.renderer.state({}, { sessionId: 's1' })).pairing, undefined);
 });
 
-test('清单：1.3.0，展示名与侧栏标题为 Telegram Bot、id 不变，声明 injectTrusted/session.focus 与新方法，工具带 replyTo', async () => {
+test('清单：1.3.1，展示名与侧栏标题为 Telegram Bot、id 不变，声明 injectTrusted/session.focus 与新方法，工具带 replyTo', async () => {
   const { readFile } = await import('node:fs/promises');
   const manifest = JSON.parse(await readFile(new URL('../packages/enso.telegram/enso-plugin.json', import.meta.url), 'utf8'));
-  assert.equal(manifest.version, '1.3.0');
+  assert.equal(manifest.version, '1.3.1');
   for (const tool of manifest.contributes.agentTools) {
     assert.equal(tool.parameters.properties.replyTo?.type, 'integer', `${tool.name} 有 replyTo`);
     assert.ok(!tool.parameters.required.includes('replyTo'), `${tool.name} 的 replyTo 可选`);
@@ -1906,4 +1906,22 @@ test('ask_user 自由文本作答：认不出的匿名管理员要本路由信�
   await runPoll(t);
   assert.equal(t.askAnswers.length, 1);
   assert.equal(t.askAnswers[0].answer, '继续');
+});
+
+test('攒批窗口里夹着表情包：文字照常合并投递，表情包不打断也不触发提醒', async () => {
+  const t = await setup();
+  await t.pair();
+  await runPoll(t);
+  await t.handlers.renderer.route({ key: '42', patch: { debounceSec: 60 } }, { sessionId: 's1' });
+  const sent = t.of('sendMessage').length;
+  t.message('先看日志');
+  t.message(undefined, { sticker: { file_id: 'S', emoji: '👍' } });
+  t.message(undefined, { animation: { file_id: 'G', mime_type: 'video/mp4' }, document: { file_id: 'G', mime_type: 'video/mp4' } });
+  t.message('再跑测试');
+  await runPoll(t);
+  assert.ok(!t.of('sendMessage').slice(sent).some((c) => c.body.text?.includes('暂只支持')), '不回不支持提醒');
+  await t.flushTextBuffer('42');
+  const texts = t.injected.filter((x) => x.text).map((x) => x.text);
+  assert.equal(texts.length, 1, '合并成一次注入');
+  assert.match(texts[0], /先看日志[\s\S]*再跑测试/);
 });
