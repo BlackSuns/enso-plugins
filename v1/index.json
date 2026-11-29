@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T05:25:12.663Z",
-  "sequence": 156,
+  "generatedAt": "2026-11-29T06:16:08.491Z",
+  "sequence": 157,
   "plugins": [
     {
       "id": "aierlanta.alicetheme",
@@ -131,7 +131,7 @@
       "homepage": "https://github.com/linqiu919/dsh-bce",
       "icon": "https://cdn.jsdelivr.net/gh/J3n5en/enso-plugins@main/registry/icons/dsh.bce.svg",
       "category": "writing",
-      "latest": "0.1.5",
+      "latest": "0.1.6",
       "versions": [
         {
           "version": "0.1.2",
@@ -180,6 +180,22 @@
           "sha256": "f3ab3f21e3ae9d4182904468ab1ddf8d9bcaf2578821db383241fb7a0b06e9ec",
           "size": 43146,
           "publishedAt": "2026-11-05T05:58:04.027Z"
+        },
+        {
+          "version": "0.1.6",
+          "engines": {
+            "enso": ">=0.2.13"
+          },
+          "permissions": [
+            "ui.slot",
+            "composer.draft",
+            "mcp.call",
+            "ui.clipboard"
+          ],
+          "path": "packages/dsh.bce/0.1.6.zip",
+          "sha256": "8ea4142756a1bf38d93c780faa8d1c31332944eeab4597a5582805633068b697",
+          "size": 43571,
+          "publishedAt": "2026-11-29T06:16:08.491Z"
         }
       ]
     },
