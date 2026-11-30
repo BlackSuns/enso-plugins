@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T06:16:08.491Z",
-  "sequence": 157,
+  "generatedAt": "2026-11-30T10:29:39.114Z",
+  "sequence": 158,
   "plugins": [
     {
       "id": "aierlanta.alicetheme",
@@ -2125,7 +2125,7 @@
     {
       "id": "enso.scheduler",
       "name": "Scheduler",
-      "description": "定时任务：按 cron 到点向会话发送提示词或弹出系统通知，侧栏显示下次运行时间与倒计时。",
+      "description": "定时任务与 /loop 分流：按 cron 到点向会话发送提示词或弹出系统通知，支持到期与次数上限，内置 /loop 技能自动分流会话盯盘与日历定时。",
       "tier": "official",
       "tags": [
         "ui",
@@ -2134,11 +2134,11 @@
       "icon": "https://cdn.jsdelivr.net/gh/J3n5en/enso-plugins@main/registry/icons/enso.scheduler.svg",
       "category": "productivity",
       "readme": {
-        "path": "packages/enso.scheduler/1.2.0.readme.md",
-        "sha256": "89a941a8e6d8d661212741e53a78f60f4c900b84c1222a4b89ac5fcdd5a63ff4",
-        "size": 2466
+        "path": "packages/enso.scheduler/1.3.0.readme.md",
+        "sha256": "4a8bb92f46b7e2f38c7b245bd81c3bd3d7945b6056dc6d397f83f933171d35d6",
+        "size": 3434
       },
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "versions": [
         {
           "version": "1.0.0",
@@ -2237,6 +2237,24 @@
           "sha256": "4acb486537d1eca930eabe77ec0699a98fd1ffff009306e1d15f7fcdf4fdd9eb",
           "size": 70433,
           "publishedAt": "2026-11-23T17:20:42.739Z"
+        },
+        {
+          "version": "1.3.0",
+          "engines": {
+            "enso": ">=0.3.14"
+          },
+          "permissions": [
+            "agent.tool",
+            "ui.view",
+            "process.background",
+            "agent.inject",
+            "agent.injectTrusted",
+            "ui.notify"
+          ],
+          "path": "packages/enso.scheduler/1.3.0.zip",
+          "sha256": "69454db3235635e55495939097e84e921459df5169c42d16dc95d5b636a0f50d",
+          "size": 85971,
+          "publishedAt": "2026-11-30T10:29:39.114Z"
         }
       ]
     },
