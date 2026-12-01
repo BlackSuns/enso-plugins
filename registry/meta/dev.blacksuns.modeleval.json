@@ -1,0 +1,21 @@
+{
+  "tier": "community",
+  "category": "insights",
+  "tags": ["model", "eval", "fingerprint", "candy", "pelican"],
+  "homepage": "https://github.com/BlackSuns/enso-model-eval",
+  "icon": "https://raw.githubusercontent.com/BlackSuns/enso-model-eval/main/icon.svg",
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/BlackSuns/enso-model-eval/main/docs/screenshots/panel-light.png",
+      "alt": "糖果题面板（浅色）：正确率统计、答案历史与数学公式渲染"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BlackSuns/enso-model-eval/main/docs/screenshots/panel-dark.png",
+      "alt": "指纹检测（深色）：归因概率、与所写模型一致标记"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BlackSuns/enso-model-eval/main/docs/screenshots/panel-pelican.png",
+      "alt": "画鹈鹕：模型生成 SVG 画面的安全预览"
+    }
+  ]
+}
